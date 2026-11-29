@@ -1,0 +1,66 @@
+# Lobster Watch Configuration
+# Copy this file to config.toml and fill in your credentials.
+
+[paths]
+# Root of your media library (used to compute clean relative output package paths)
+media_root = "/vault/video"
+
+# Final output root for processed graphic-novel packages and voicebank.db
+output_root = "/vault/video/lobster-watch"
+
+# Local fast NVMe scratch directory for temporary audio/frame extraction & locks
+scratch_dir = "/var/tmp/lobster-watch"
+
+[credentials]
+# Google Gemini API key (can also be set via GEMINI_API_KEY env var)
+gemini_api_key = ""
+
+# HuggingFace read token (can also be set via HF_TOKEN env var).
+# Required on first run to download gated weights after accepting terms at:
+#   https://huggingface.co/pyannote/speaker-diarization-community-1
+hf_token = ""
+
+[models]
+# Cloud model used to identify unknown speaker clusters from 2x2 frame sheets + dialogue
+gemini_model = "gemini-2.5-flash"
+
+# Enable Google Search grounding during speaker ID (helpful for brand-new shows)
+gemini_google_search = false
+
+# HuggingFace speaker diarization pipeline checkpoint (pyannote.audio 4.x native)
+diarization_model = "pyannote/speaker-diarization-community-1"
+
+# Local faster-whisper model used ONLY if an input file has no text subtitle stream
+whisper_model = "medium.en"
+whisper_compute_type = "int8_float16"
+
+# Device for local audio/diarization models ("cuda" or "cpu")
+device = "cuda"
+
+[speaker_id]
+# Cosine similarity threshold (0..1) to auto-match an episode voice cluster against voicebank.db
+voicebank_match_threshold = 0.75
+
+# Minimum confidence (0..1) required to enroll a newly Gemini-identified speaker into voicebank.db
+voicebank_enroll_confidence = 0.80
+
+# Minimum spoken lines for an unmatched speaker cluster to trigger a Gemini API lookup
+min_lines_for_gemini = 3
+
+# Minimum clean segment duration (seconds) used when computing voiceprint centroids
+min_clean_segment_sec = 1.5
+
+[panels]
+# Target approximate story seconds per 4-panel page (controls overall page count)
+target_seconds_per_page = 42.0
+
+# Perceptual hash (dhash) Hamming distance threshold within a scene below which
+# repeat shot-reverse-shot angles are deduplicated (0..64; higher = more aggressive dedup)
+scene_dedup_hash_distance = 11
+
+# Force at least one panel during silent visual stretches longer than this (seconds)
+max_visual_gap_sec = 12.0
+
+# Width in pixels of final 2x2 composite page JPEGs (matches Thunk's max_edge=1024)
+page_width_px = 1024
+jpeg_quality = 85
