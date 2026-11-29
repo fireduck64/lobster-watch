@@ -7,3 +7,5 @@ config.toml
 *.egg-info/
 dist/
 build/
+*.swp
+*.swo

@@ -22,7 +22,7 @@ hf_token = ""
 
 [models]
 # Cloud model used to identify unknown speaker clusters from 2x2 frame sheets + dialogue
-gemini_model = "gemini-2.5-flash"
+gemini_model = "gemini-flash-latest"
 
 # Enable Google Search grounding during speaker ID (helpful for brand-new shows)
 gemini_google_search = false

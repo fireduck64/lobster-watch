@@ -25,7 +25,7 @@ class CredentialsConfig:
 
 @dataclass
 class ModelsConfig:
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-flash-latest"
     gemini_google_search: bool = False
     diarization_model: str = "pyannote/speaker-diarization-community-1"
     whisper_model: str = "medium.en"
@@ -128,7 +128,7 @@ def load_config(config_path: Optional[str | Path] = None) -> AppConfig:
     )
 
     models = ModelsConfig(
-        gemini_model=str(m_raw.get("gemini_model", "gemini-2.5-flash")),
+        gemini_model=str(m_raw.get("gemini_model", "gemini-flash-latest")),
         gemini_google_search=bool(m_raw.get("gemini_google_search", False)),
         diarization_model=str(
             m_raw.get("diarization_model", "pyannote/speaker-diarization-community-1")
